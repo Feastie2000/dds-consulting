@@ -354,8 +354,10 @@
   const fmtMins = m => m >= 60 ? `${Math.floor(m/60)}h ${m%60 > 0 ? m%60 + 'm' : ''}`.trim() : `${m}m`;
 
   function generateActivityId() {
-    const num = allActivities.length + 1;
-    return `DDS-ACT-${num}`;
+    const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+    let suffix = '';
+    for (let i = 0; i < 4; i++) suffix += chars[Math.floor(Math.random() * chars.length)];
+    return `DDS-ACT-${suffix}`;
   }
 
   async function loadData() {
